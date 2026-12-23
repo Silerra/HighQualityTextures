@@ -62,9 +62,10 @@
     },
     {
       "label": "Release Build",
-      "type": "shell",
-      "command": "${workspaceFolder}/build_release.sh",
-      "problemMatcher": [],
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "${workspaceFolder}/Release.proj"],
+      "problemMatcher": "$msCompile",
       "group": {
         "kind": "build",
         "isDefault": false

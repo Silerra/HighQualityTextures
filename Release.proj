@@ -1,0 +1,35 @@
+<Project DefaultTargets="PackageRelease">
+  <PropertyGroup>
+    <NoticeProject>$(MSBuildThisFileDirectory)Source17/HighQualityTextures17.csproj</NoticeProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ModVersion Include="1.0;1.1;1.2;1.3;1.4;1.5;1.6;1.7" />
+  </ItemGroup>
+
+  <Target Name="Restore">
+    <MSBuild Projects="$(NoticeProject)" Targets="Restore" Properties="Configuration=Release" />
+  </Target>
+
+  <Target Name="PackageRelease">
+    <MSBuild Projects="$(NoticeProject)" Targets="Build" Properties="Configuration=Release" />
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)1.7/Assemblies/HighQualityTextures.dll')"
+           Text="Missing RimWorld 1.7 assembly: 1.7/Assemblies/HighQualityTextures.dll" />
+
+    <ItemGroup>
+      <VersionAssembly Include="@(ModVersion->'%(Identity)/Assemblies/HighQualityTextures.dll')" />
+      <AboutFile Include="About/**/*" />
+      <RootFile Include="LICENSE;README.md" />
+    </ItemGroup>
+
+    <RemoveDir Directories="$(MSBuildThisFileDirectory)release" />
+    <Copy SourceFiles="@(VersionAssembly)"
+          DestinationFiles="@(VersionAssembly->'release/%(Identity)')"
+          Condition="Exists('%(VersionAssembly.FullPath)')" />
+    <Copy SourceFiles="@(AboutFile)"
+          DestinationFiles="@(AboutFile->'release/About/%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(RootFile)" DestinationFolder="release" />
+
+    <Message Importance="high" Text="Release package created in $(MSBuildThisFileDirectory)release" />
+  </Target>
+</Project>

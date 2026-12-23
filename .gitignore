@@ -2,6 +2,7 @@
 .vs
 Source/bin
 Source/obj
+/Source17/obj/
 *.csproj.user
 0Harmony.xml
 /packages
