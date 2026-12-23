@@ -1,0 +1,19 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "external_directory", "resource": "~/.config/unity3d/Ludeon Studios/RimWorld by Ludeon Studios/Logs/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/.config/unity3d/Ludeon Studios/RimWorld by Ludeon Studios/Config/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/.local/share/Steam/steamapps/common/RimWorld/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/.local/share/Steam/steamapps/workshop/content/294100/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/.projects/BetterPassion/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/.projects/HighQualityTextures/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/.projects/MesaIntelTexturePatch/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "/tmp/opencode/*", "effect": "allow" },
+    { "action": "edit", "resource": "~/.config/unity3d/Ludeon Studios/RimWorld by Ludeon Studios/*", "effect": "ask" },
+    { "action": "edit", "resource": "~/.local/share/Steam/steamapps/common/RimWorld/*", "effect": "ask" },
+    { "action": "edit", "resource": "~/.local/share/Steam/steamapps/workshop/content/294100/*", "effect": "ask" },
+    { "action": "edit", "resource": "~/.projects/BetterPassion/*", "effect": "ask" },
+    { "action": "edit", "resource": "~/.projects/HighQualityTextures/*", "effect": "ask" },
+    { "action": "edit", "resource": "~/.projects/MesaIntelTexturePatch/*", "effect": "ask" }
+  ]
+}
